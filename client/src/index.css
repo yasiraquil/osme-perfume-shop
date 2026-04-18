@@ -1,0 +1,109 @@
+/* ─── Design Tokens ─────────────────────────────────────────────── */
+:root {
+  --ivory:     #F7F4EE;
+  --bone:      #EDE7DC;
+  --ink:       #1A1A1A;
+  --graphite:  #4A4A4A;
+  --smoke:     #7A7568;
+  --gold:      #B89968;
+  --line:      #CFC8B8;
+  --sage:      #4F6B4A;
+  --garnet:    #8B3A2E;
+  --ember:     #7A3A2A;
+
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-sans:    'Inter', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur:      240ms;
+  --dur-img:  400ms;
+  --dur-acc:  280ms;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --space-7: 64px;
+  --space-8: 96px;
+  --space-9: 128px;
+
+  --radius-full: 999px;
+  --shadow-1: 0 1px 2px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.06);
+  --shadow-2: 0 8px 24px rgba(0,0,0,0.08);
+
+  --content-max: 1280px;
+}
+
+/* ─── Reset ─────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-sans);
+  background: var(--ivory);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; border: none; background: none; font: inherit; }
+ul, ol { list-style: none; }
+input, textarea { font: inherit; }
+
+/* ─── Skip link ─────────────────────────────────────────────────── */
+.skip-link {
+  position: absolute;
+  top: -100%;
+  left: 16px;
+  background: var(--ink);
+  color: var(--ivory);
+  padding: 8px 16px;
+  z-index: 9999;
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+.skip-link:focus { top: 8px; }
+
+/* ─── Layout helpers ─────────────────────────────────────────────── */
+.container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
+  padding-inline: 80px;
+}
+@media (max-width: 1280px) { .container { padding-inline: 48px; } }
+@media (max-width: 1024px) { .container { padding-inline: 32px; } }
+@media (max-width: 768px)  { .container { padding-inline: 24px; } }
+@media (max-width: 480px)  { .container { padding-inline: 20px; } }
+
+/* ─── Typography helpers ─────────────────────────────────────────── */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--smoke);
+}
+
+/* ─── Focus styles ───────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+/* ─── Scrollbar ──────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bone); }
+::-webkit-scrollbar-thumb { background: var(--line); }
+
+/* ─── Reduced motion ─────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    transition-duration: 1ms !important;
+  }
+}

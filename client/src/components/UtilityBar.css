@@ -1,0 +1,16 @@
+.utility-bar {
+  background: var(--bone);
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-inline: 20px;
+}
+.utility-bar .eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+@media (max-width: 768px) {
+  .utility-bar { height: 28px; }
+  .utility-bar .eyebrow { font-size: 10px; }
+}

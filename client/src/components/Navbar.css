@@ -1,0 +1,107 @@
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ivory);
+  border-bottom: 1px solid var(--line);
+  height: 72px;
+  transition: transform var(--dur) var(--ease-out);
+}
+.navbar--hidden { transform: translateY(-100%); }
+
+.navbar__inner {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+}
+
+.navbar__left {
+  display: flex;
+  gap: var(--space-6);
+}
+
+.navbar__wordmark {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 300;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink);
+  justify-self: center;
+  white-space: nowrap;
+}
+
+.navbar__right {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  justify-self: end;
+}
+
+.navbar__link {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  transition: color var(--dur) var(--ease-out);
+}
+.navbar__link:hover,
+.navbar__link.active { color: var(--ink); }
+
+.navbar__icon {
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--graphite);
+  transition: color var(--dur) var(--ease-out);
+  border-radius: 0;
+}
+.navbar__icon:hover { color: var(--ink); }
+
+/* Burger — mobile only */
+.navbar__burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+}
+.navbar__burger span {
+  display: block;
+  width: 22px;
+  height: 1.5px;
+  background: var(--ink);
+  transition: transform var(--dur) var(--ease-out);
+}
+
+.navbar__drawer {
+  background: var(--ivory);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-5);
+  gap: var(--space-4);
+}
+.navbar__drawer-link {
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--graphite);
+  padding-block: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+
+@media (max-width: 768px) {
+  .navbar__left  { display: none; }
+  .navbar__burger { display: flex; }
+  .navbar__inner { grid-template-columns: 44px 1fr 44px; }
+  .navbar__right { gap: 0; }
+  .navbar__right button:not(:last-child) { display: none; }
+}
